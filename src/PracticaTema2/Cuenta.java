@@ -1,35 +1,43 @@
 package PracticaTema2;
 
-public class Cuenta
-{
-    private int numeroCuenta;
-    private double saldo;
-    private Cliente cliente;
+public class Cuenta {
 
-    public Cuenta(int numeroCuenta, double saldo, Cliente cliente)
-    {
-        this.numeroCuenta = numeroCuenta;
-        this.saldo = saldo;
-        this.cliente = cliente;
-    }
+	int numeroCuenta;
+	double saldo;
+	Cliente cliente;
 
-    public int getNumeroCuenta()
-    {
-        return numeroCuenta;
-    }
+	public Cuenta(int numeroCuenta, double saldo, Cliente cliente) {
+		this.numeroCuenta = numeroCuenta;
+		this.saldo = saldo;
+		this.cliente = cliente;
+	}
 
-    public double getSaldo()
-    {
-        return saldo;
-    }
+	public int getNumeroCuenta() {
+		return numeroCuenta;
+	}
 
-    public Cliente getCliente()
-    {
-        return cliente;
-    }
+	public double getSaldo() {
+		return saldo;
+	}
 
-    public void setSaldo(double saldo)
-    {
-        this.saldo = saldo;
-    }
+	public void setSaldo(double saldo) {
+		this.saldo = saldo;
+	}
+
+	public Cliente getCliente() {
+		return cliente;
+	}
+
+	public void ingresar(double cantidad) {
+		saldo = saldo + cantidad;
+	}
+
+	public void retirar(double cantidad) {
+		saldo = saldo - cantidad;
+	}
+
+	public void transferir(Cuenta destino, double cantidad) {
+		retirar(cantidad);
+		destino.ingresar(cantidad);
+	}
 }

@@ -1,49 +1,44 @@
 package PracticaTema2;
 
-public class TestBanco
-{
-    public static void main(String[] args)
-    {
-        // Antonio y Beatriz se hacen clientes del banco
-        Cliente antonio = new Cliente("123456789Z", "Antonio Alonso", "Av. Pueblo Saharaui, s/n");
+public class TestBanco {
 
-        Cliente beatriz = new Cliente("987654321A", "Beatriz Benítez","Calle Sol, 4");
-        // Las cuentas nuevas tienen 100 euros
-        Cuenta cuentaAntonio = new Cuenta(48151, 100, antonio);
-        Cuenta cuentaBeatriz = new Cuenta(62342, 100, beatriz);
+	public static void main(String[] args) {
 
-        // Consultan el saldo inicial
-        System.out.println("La cuenta de " + cuentaAntonio.getCliente().getNombre() + " tiene " + cuentaAntonio.getSaldo() + " euros.");
+		final double INGRESO_INICIAL = 100;
+		final double TRANSFERENCIA = 50;
+		final double PREMIO = 100;
+		final double IMPUESTO = 30;
 
-        System.out.println("La cuenta de " + cuentaBeatriz.getCliente().getNombre() + " tiene " + cuentaBeatriz.getSaldo() + " euros.");
+		Cliente cliente1 = new Cliente("11111111A", "Antonio Alonso", "Calle Mayor");
+		Cliente cliente2 = new Cliente("22222222B", "Beatriz Benitez", "Calle Real");
 
-        // Beatriz transfiere 50 euros a Antonio
-        cuentaBeatriz.setSaldo(cuentaBeatriz.getSaldo() - 50);
-        cuentaAntonio.setSaldo(cuentaAntonio.getSaldo() + 50);
+		Cuenta cuentaAntonio = new Cuenta(1, INGRESO_INICIAL, cliente1);
+		Cuenta cuentaBeatriz = new Cuenta(2, INGRESO_INICIAL, cliente2);
 
-        // Vuelven a consultar el saldo
-        System.out.println("La cuenta de " + cuentaAntonio.getCliente().getNombre() + " tiene " + cuentaAntonio.getSaldo() + " euros.");
+		mostrarSaldo(cuentaAntonio);
+		mostrarSaldo(cuentaBeatriz);
 
-        System.out.println("La cuenta de " + cuentaBeatriz.getCliente().getNombre() + " tiene " + cuentaBeatriz.getSaldo() + " euros.");
+		cuentaBeatriz.transferir(cuentaAntonio, TRANSFERENCIA);
 
-        // Antonio gana 100 euros en una rifa
-        cuentaAntonio.setSaldo(cuentaAntonio.getSaldo() + 100);
+		mostrarSaldo(cuentaAntonio);
+		mostrarSaldo(cuentaBeatriz);
 
-        // Beatriz paga 30 euros a Hacienda
-        cuentaBeatriz.setSaldo(cuentaBeatriz.getSaldo() - 30);
+		cuentaAntonio.ingresar(PREMIO);
 
-        // Consultan de nuevo el saldo
-        System.out.println("La cuenta de " + cuentaAntonio.getCliente().getNombre() + " tiene " + cuentaAntonio.getSaldo() + " euros.");
+		mostrarSaldo(cuentaAntonio);
 
-        System.out.println("La cuenta de " + cuentaBeatriz.getCliente().getNombre() + " tiene " + cuentaBeatriz.getSaldo() + " euros.");
+		cuentaBeatriz.retirar(IMPUESTO);
 
-        // Antonio devuelve los 50 euros a Beatriz
-        cuentaAntonio.setSaldo(cuentaAntonio.getSaldo() - 50);
-        cuentaBeatriz.setSaldo(cuentaBeatriz.getSaldo() + 50);
+		mostrarSaldo(cuentaBeatriz);
 
-        // Consultan el saldo final
-        System.out.println("La cuenta de " + cuentaAntonio.getCliente().getNombre() + " tiene " + cuentaAntonio.getSaldo() + " euros.");
+		cuentaAntonio.transferir(cuentaBeatriz, TRANSFERENCIA);
 
-        System.out.println("La cuenta de " + cuentaBeatriz.getCliente().getNombre() + " tiene " + cuentaBeatriz.getSaldo() + " euros.");
-    }
+		mostrarSaldo(cuentaAntonio);
+		mostrarSaldo(cuentaBeatriz);
+	}
+
+	public static void mostrarSaldo(Cuenta cuenta) 
+	{
+		System.out.println("La cuenta de " + cuenta.getCliente().getNombre() + " tiene " + cuenta.getSaldo() + " euros.");
+	}
 }

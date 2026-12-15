@@ -1,30 +1,26 @@
 package PracticaTema2;
 
-public class Cliente
-{
-    String dni;
-    String nombre;
-    String direccion;
+public class Cliente {
 
-    public Cliente(String dni, String nombre, String direccion)
-    {
-        this.dni = dni;
-        this.nombre = nombre;
-        this.direccion = direccion;
-    }
+	String dni;
+	String nombre;
+	String direccion;
 
-    public String getDni()
-    {
-        return dni;
-    }
+	public Cliente(String dni, String nombre, String direccion) {
+		this.dni = dni;
+		this.nombre = nombre;
+		this.direccion = direccion;
+	}
 
-    public String getNombre()
-    {
-        return nombre;
-    }
+	public String getDni() {
+		return dni;
+	}
 
-    public String getDireccion()
-    {
-        return direccion;
-    }
+	public String getNombre() {
+		return nombre;
+	}
+
+	public String getDireccion() {
+		return direccion;
+	}
 }
