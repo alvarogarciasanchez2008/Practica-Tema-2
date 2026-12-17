@@ -1,7 +1,11 @@
 package PracticaTema2;
-
+/**
+ * Clase principal que ejecuta las operaciones bancarias.
+ */
 public class TestBanco {
-
+	/**
+	 * Método principal del programa.
+	 */
 	public static void main(String[] args) {
 
 		final double INGRESO_INICIAL = 100;
@@ -37,8 +41,11 @@ public class TestBanco {
 		mostrarSaldo(cuentaBeatriz);
 	}
 
-	public static void mostrarSaldo(Cuenta cuenta) 
-	{
-		System.out.println("La cuenta de " + cuenta.getCliente().getNombre() + " tiene " + cuenta.getSaldo() + " euros.");
+	/**
+	 * Muestra por consola el titular y el saldo de una cuenta.
+	 */
+	public static void mostrarSaldo(Cuenta cuenta) {
+		System.out.println("La cuenta de " + cuenta.getCliente().getNombre()
+				+ " tiene " + cuenta.getSaldo() + " euros.");
 	}
 }
